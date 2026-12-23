@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101111">
+  <title>TOP 2090 | Instruções</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101111;
+      --surface: #191a1a;
+      --surface-raised: #202121;
+      --line: #353636;
+      --text: #f7f6f2;
+      --muted: #b9b9b5;
+      --accent: #ff8640;
+      --accent-solid: #ff762b;
+      --radius: 20px;
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 0; color: var(--text); background: var(--bg); font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .shell { width: min(1152px, 100% - 64px); margin-inline: auto; }
+    .masthead { padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: block; width: min(180px, 42vw); height: 58px; object-fit: contain; object-position: left center; }
+    .language { display: inline-flex; flex-shrink: 0; gap: 4px; padding: 4px; border: 1px solid var(--line); background: #151616; border-radius: 12px; }
+    .language button { min-width: 44px; min-height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 700 .8rem var(--font); cursor: pointer; transition: color .18s, background .18s; }
+    .language button:hover { background: var(--surface-raised); color: var(--text); }
+    .language button[aria-pressed="true"] { color: #15110e; background: var(--accent-solid); }
+    main { padding: 34px 0 54px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 40px; align-items: end; position: relative; isolation: isolate; overflow: hidden; min-height: 320px; padding: clamp(30px, 5vw, 62px); border: 1px solid #49413a; border-radius: var(--radius); background: radial-gradient(ellipse at 94% 6%, #412a1d 0%, transparent 58%), linear-gradient(125deg, #222222, #141515 67%); }
+    .hero::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--accent-solid), #ffb879 44%, transparent 90%); }
+    .hero-copy { min-width: 0; }
+    .welcome { color: var(--muted); font-weight: 600; font-size: clamp(.95rem, 1.8vw, 1.15rem); margin: 0 0 8px; }
+    h1 { margin: 0; font-weight: 900; letter-spacing: -.075em; font-size: clamp(3.3rem, 8vw, 7.1rem); line-height: .98; }
+    h1 .edition { color: var(--accent); }
+    .journey { margin: 24px 0 5px; color: var(--text); font-size: clamp(1rem, 1.9vw, 1.28rem); font-weight: 700; }
+    .subtitle { margin: 0; color: var(--muted); }
+    .event-info { display: grid; min-width: 0; gap: 18px; padding: 24px; background: #161717; border: 1px solid #514237; border-radius: 15px; }
+    .fact { display: grid; grid-template-columns: 27px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .fact + .fact { border-top: 1px solid var(--line); padding-top: 18px; }
+    .fact i { margin-top: 5px; color: var(--accent); font-size: 1.15rem; text-align: center; }
+    .fact-label { display: block; color: var(--muted); font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 5px; }
+    .date { display: block; color: var(--text); font-size: clamp(1.35rem, 2.6vw, 1.85rem); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; }
+    .venue { display: block; color: var(--text); font-size: 1rem; font-weight: 700; }
+    address { font-style: normal; color: var(--muted); font-size: .875rem; margin-top: 3px; overflow-wrap: anywhere; }
+    .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 22px; align-items: stretch; }
+    .panel { min-width: 0; padding: clamp(22px, 3vw, 32px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .panel-heading { display: flex; align-items: baseline; gap: 12px; margin: 0 0 22px; }
+    .step { color: var(--accent); font-weight: 800; font-size: .85rem; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    h2 { font-size: clamp(1.3rem, 2.5vw, 1.65rem); font-weight: 800; margin: 0; letter-spacing: -.045em; line-height: 1.22; }
+    h3 { margin: 0 0 14px; color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .085em; }
+    .actions, .items, .policies { padding: 0; margin: 0; list-style: none; }
+    .actions { display: grid; gap: 10px; }
+    .action { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 13px; align-items: start; border: 1px solid #3c3d3c; border-radius: 14px; background: var(--surface-raised); padding: 16px; }
+    .action-title { display: block; font-weight: 600; line-height: 1.5; font-size: .92rem; }
+    .glyph { width: 42px; height: 42px; display: grid; place-items: center; color: var(--accent); background: #35271f; border: 1px solid #534033; border-radius: 11px; font-size: 1.05rem; }
+    .action-body { min-width: 0; }
+    .action-link { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; margin-top: 11px; padding: 8px 13px; border: 1px solid var(--accent-solid); border-radius: 9px; background: var(--accent-solid); color: #160f0a; font-size: .81rem; font-weight: 800; line-height: 1.35; text-align: center; max-width: 100%; text-decoration: none; transition: background .18s, border-color .18s, transform .18s; }
+    .action-link:hover { background: #ff9a5e; border-color: #ff9a5e; transform: translateY(-1px); }
+    .action-link .fa-arrow-up-right-from-square { font-size: .7rem; flex-shrink: 0; }
+    .items { display: grid; gap: 0; }
+    .item { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 13px; align-items: start; padding: 16px 0; }
+    .item:first-child { padding-top: 0; }
+    .item + .item { border-top: 1px solid var(--line); }
+    .item:last-child { padding-bottom: 0; }
+    .item-text { font-size: .96rem; font-weight: 600; padding-top: 9px; }
+    .cash { color: var(--text); font-weight: 800; }
+    .policy-panel { grid-column: 1 / -1; }
+    .policies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .policy { border: 1px solid var(--line); background: #1d1e1e; border-radius: 13px; padding: 19px; display: flex; flex-direction: column; gap: 11px; font-size: .92rem; color: #e4e3df; font-weight: 500; }
+    .policy .glyph { width: 36px; height: 36px; border-radius: 9px; }
+    .contact { display: flex; align-items: flex-start; gap: 13px; margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+    .contact i { margin-top: 5px; color: var(--accent); }
+    .email { color: var(--accent); font-weight: 700; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    footer { padding: 26px 0; text-align: center; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; font-weight: 600; letter-spacing: .05em; }
+    @media(max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; align-items: start; min-height: unset; }
+      .event-info { max-width: none; }
+      .sections { grid-template-columns: 1fr; }
+      .policies { grid-template-columns: 1fr; gap: 10px; }
+      .policy { flex-direction: row; align-items: flex-start; }
+      .policy .glyph { flex-shrink: 0; }
+    }
+    @media(max-width: 480px) {
+      .shell { width: calc(100% - 28px); }
+      .masthead { padding: 15px 0; }
+      .masthead-inner { gap: 10px; }
+      .brand { height: 46px; }
+      .language { gap: 2px; }
+      .language button { min-width: 40px; min-height: 44px; }
+      main { padding: 18px 0 28px; }
+      .hero { padding: 25px 20px; gap: 24px; }
+      h1 { font-size: clamp(2.8rem, 13vw, 4.25rem); }
+      .journey { margin-top: 18px; }
+      .event-info { padding: 16px; }
+      .sections { margin-top: 14px; gap: 14px; }
+      .panel { padding: 21px 17px; }
+      .action { padding: 13px; gap: 11px; }
+    }
+    @media(prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <img class="brand" src="https://www.subir.top/Eagle_Path_Logo.png" alt="Eagle Path Logo">
+      <nav class="language" aria-label="Idioma / Language / Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português" lang="pt-BR">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English" lang="en">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false" aria-label="Español" lang="es">ES</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="welcome" data-i18n="heroWelcome">Bem-vindo ao</p>
+        <h1>TOP <span class="edition">2090</span></h1>
+        <p class="journey" data-i18n="heroJourney">Sua jornada começa hoje!</p>
+        <p class="subtitle" data-i18n="heroInstructions">Siga atentamente essas instruções.</p>
+      </div>
+      <div class="event-info">
+        <div class="fact">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+          <div>
+            <span class="fact-label">Check-in</span>
+            <time class="date" datetime="2027-03-11" data-i18n="eventDate">11 de março de 2027</time>
+          </div>
+        </div>
+        <div class="fact">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <div>
+            <span class="fact-label" data-i18n="locationLabel">Local</span>
+            <span class="venue">Vine Atlanta Church</span>
+            <address>1296 Gresham Rd NE, Marietta, GA 30062</address>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="sections">
+      <section class="panel" aria-labelledby="before-title">
+        <div class="panel-heading">
+          <span class="step" aria-hidden="true">01</span>
+          <h2 id="before-title" data-i18n="beforeTitle">Antes do TOP</h2>
+        </div>
+        <ul class="actions">
+          <li class="action">
+            <div class="glyph"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></div>
+            <div class="action-body">
+              <span class="action-title" data-i18n="signForm">Assinar eletronicamente este formulário</span>
+              <a class="action-link" href="https://app.zapsign.com.br/verificar/doc/605d09eb-f881-4b8f-b1e7-d8b4792ec8b9" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="documentBtn">Documento</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+          </li>
+          <li class="action">
+            <div class="glyph"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
+            <div class="action-body">
+              <span class="action-title" data-i18n="joinWhatsApp">Entrar no grupo de WhatsApp para receber avisos importantes</span>
+              <a class="action-link" href="https://chat.whatsapp.com/FakjmhnuIVHA0AgABBgcCx?s=sw&amp;p=i&amp;ilr=1&amp;amv=1" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="participantsBtn">WhatsApp participantes</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+          </li>
+          <li class="action">
+            <div class="glyph"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+            <div class="action-body">
+              <span class="action-title" data-i18n="wifeWhatsApp">Peça à sua esposa para entrar no grupo de WhatsApp das esposas</span>
+              <a class="action-link" href="https://chat.whatsapp.com/IuLa8yGGbUPLprTlVtour0?s=sw&amp;p=i&amp;ilr=1&amp;amv=1" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="wivesBtn">WhatsApp esposas</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="day-title">
+        <div class="panel-heading">
+          <span class="step" aria-hidden="true">02</span>
+          <h2 id="day-title" data-i18n="dayTitle">No dia do TOP</h2>
+        </div>
+        <h3 data-i18n="bringTitle">Trazer</h3>
+        <ul class="items">
+          <li class="item">
+            <div class="glyph"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i></div>
+            <div class="item-text cash" data-i18n="cash">$20 em dinheiro</div>
+          </li>
+          <li class="item">
+            <div class="glyph"><i class="fa-regular fa-id-card" aria-hidden="true"></i></div>
+            <div class="item-text" data-i18n="idDocument">Documento oficial de identificação: passaporte, ID ou Driver License</div>
+          </li>
+          <li class="item">
+            <div class="glyph"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></div>
+            <div class="item-text">
+              <span data-i18n="backpack">Mochila com todos os itens da lista</span>
+              <div>
+                <a class="action-link" href="https://www.subir.top/list-sen-en.html" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="openListBtn">Abrir lista de itens</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel policy-panel" aria-labelledby="policy-title">
+        <div class="panel-heading">
+          <span class="step" aria-hidden="true">03</span>
+          <h2 id="policy-title" data-i18n="cancelTitle">Política de cancelamento</h2>
+        </div>
+        <ul class="policies">
+          <li class="policy">
+            <div class="glyph"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i></div>
+            <span data-i18n="healthPolicy">Motivos de saúde: Aceitos com atestado médico até 20 dias antes do evento.</span>
+          </li>
+          <li class="policy">
+            <div class="glyph"><i class="fa-solid fa-right-left" aria-hidden="true"></i></div>
+            <span data-i18n="transferPolicy">Transferência/troca de edição: Permitida somente se faltarem 30 dias ou mais para o evento.</span>
+          </li>
+          <li class="policy">
+            <div class="glyph"><i class="fa-solid fa-ban" aria-hidden="true"></i></div>
+            <span data-i18n="noRefundPolicy">Menos de 30 dias: Não há alterações ou reembolsos.</span>
+          </li>
+        </ul>
+        <p class="contact">
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          <span><span data-i18n="emailPolicy">Todas as solicitações devem ser feitas por email:</span> <a class="email" href="mailto:legendariosatl@gmail.com">legendariosatl@gmail.com</a></span>
+        </p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell">Legendários &bull; TOP 2090 &bull; Track Eagle Path</div></footer>
+
+  <script>
+    (function () {
+    const translations = {
+      pt: {
+        heroWelcome: "Bem-vindo ao",
+        heroJourney: "Sua jornada começa hoje!",
+        heroInstructions: "Siga atentamente essas instruções.",
+        beforeTitle: "Antes do TOP",
+        signForm: "Assinar eletronicamente este formulário",
+        documentBtn: "Documento",
+        joinWhatsApp: "Entrar no grupo de WhatsApp para receber avisos importantes",
+        participantsBtn: "WhatsApp participantes",
+        wifeWhatsApp: "Peça à sua esposa para entrar no grupo de WhatsApp das esposas",
+        wivesBtn: "WhatsApp esposas",
+        dayTitle: "No dia do TOP",
+        bringTitle: "Trazer",
+        idDocument: "Documento oficial de identificação: passaporte, ID ou Driver License",
+        backpack: "Mochila com todos os itens da lista",
+        openListBtn: "Abrir lista de itens",
+        cancelTitle: "Política de cancelamento",
+        healthPolicy: "Motivos de saúde: Aceitos com atestado médico até 20 dias antes do evento.",
+        transferPolicy: "Transferência/troca de edição: Permitida somente se faltarem 30 dias ou mais para o evento.",
+        noRefundPolicy: "Menos de 30 dias: Não há alterações ou reembolsos.",
+        emailPolicy: "Todas as solicitações devem ser feitas por email:"
+      },
+      en: {
+        heroWelcome: "Welcome to",
+        heroJourney: "Your journey begins today!",
+        heroInstructions: "Please follow these instructions carefully.",
+        beforeTitle: "Before TOP",
+        signForm: "Electronically sign this form",
+        documentBtn: "Document",
+        joinWhatsApp: "Join the WhatsApp group to receive important updates",
+        participantsBtn: "Participants WhatsApp",
+        wifeWhatsApp: "Ask your wife to join the wives' WhatsApp group",
+        wivesBtn: "Wives WhatsApp",
+        dayTitle: "On TOP day",
+        bringTitle: "Bring",
+        idDocument: "Official identification document: passport, ID, or Driver License",
+        backpack: "Backpack with all items from the list",
+        openListBtn: "Open item list",
+        cancelTitle: "Cancellation policy",
+        healthPolicy: "Health reasons: Accepted with a medical note up to 20 days before the event.",
+        transferPolicy: "Transfer/change edition: Allowed only if 30 or more days remain before the event.",
+        noRefundPolicy: "Less than 30 days: No changes or refunds.",
+        emailPolicy: "All requests must be handled by email:"
+      },
+      es: {
+        heroWelcome: "Bienvenido al",
+        heroJourney: "¡Tu jornada comienza hoy!",
+        heroInstructions: "Sigue atentamente estas instrucciones.",
+        beforeTitle: "Antes del TOP",
+        signForm: "Firmar electrónicamente este formulario",
+        documentBtn: "Documento",
+        joinWhatsApp: "Entrar al grupo de WhatsApp para recibir avisos importantes",
+        participantsBtn: "WhatsApp participantes",
+        wifeWhatsApp: "Pídele a tu esposa que entre al grupo de WhatsApp de las esposas",
+        wivesBtn: "WhatsApp esposas",
+        dayTitle: "El día del TOP",
+        bringTitle: "Traer",
+        idDocument: "Documento oficial de identificación: pasaporte, ID o Driver License",
+        backpack: "Mochila con todos los artículos de la lista",
+        openListBtn: "Abrir lista de artículos",
+        cancelTitle: "Política de cancelación",
+        healthPolicy: "Motivos de salud: Aceptados con certificado médico hasta 20 días antes del evento.",
+        transferPolicy: "Transferencia/cambio de edición: Permitido solo si faltan 30 días o más para el evento.",
+        noRefundPolicy: "Menos de 30 días: No hay cambios ni reembolsos.",
+        emailPolicy: "Todas las solicitudes deben hacerse por email:"
+      }
+    };
+      Object.assign(translations.pt, { eventDate: "11 de março de 2027", locationLabel: "Local", cash: "$20 em dinheiro", pageTitle: "TOP 2090 | Instruções" });
+      Object.assign(translations.en, { eventDate: "March 11, 2027", locationLabel: "Location", cash: "$20 cash", pageTitle: "TOP 2090 | Instructions" });
+      Object.assign(translations.es, { eventDate: "11 de marzo de 2027", locationLabel: "Ubicación", cash: "$20 en efectivo", pageTitle: "TOP 2090 | Instrucciones" });
+      const buttons = [...document.querySelectorAll("[data-lang]")];
+      const elements = [...document.querySelectorAll("[data-i18n]")];
+      const storageKey = "top2090Lang";
+      const legacyStorageKey = "top1824Lang";
+      function detectLanguage() {
+        const lang = (navigator.language || "pt").slice(0, 2).toLowerCase();
+        return Object.hasOwn(translations, lang) ? lang : "pt";
+      }
+      function setLanguage(lang) {
+        const selected = Object.hasOwn(translations, lang) ? lang : "pt";
+        const strings = translations[selected];
+        elements.forEach(el => { if (strings[el.dataset.i18n]) el.textContent = strings[el.dataset.i18n]; });
+        buttons.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === selected)));
+        document.documentElement.lang = selected === "pt" ? "pt-BR" : selected;
+        document.title = strings.pageTitle;
+        try { localStorage.setItem(storageKey, selected); } catch (_) {}
+      }
+      buttons.forEach(btn => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
+      let saved;
+      try { saved = localStorage.getItem(storageKey) || localStorage.getItem(legacyStorageKey); } catch (_) {}
+      setLanguage(saved && Object.hasOwn(translations, saved) ? saved : detectLanguage());
+    })();
+  </script>
+</body>
+</html>
+
