@@ -310,6 +310,7 @@
           <div>
             <span class="fact-label">Check-in</span>
             <time class="date" datetime="2027-03-11" data-i18n="eventDate">11 de março de 2027</time>
+            <span class="date" data-i18n="eventTime" style="margin-top: 4px;">3PM</span>
           </div>
         </div>
         <div class="fact">
@@ -491,9 +492,9 @@
         emailPolicy: "Todas las solicitudes deben hacerse por email:"
       }
     };
-      Object.assign(translations.pt, { eventDate: "11 de março de 2027", locationLabel: "Local", cash: "$20 em dinheiro", pageTitle: "TOP 2090 | Instruções" });
-      Object.assign(translations.en, { eventDate: "March 11, 2027", locationLabel: "Location", cash: "$20 cash", pageTitle: "TOP 2090 | Instructions" });
-      Object.assign(translations.es, { eventDate: "11 de marzo de 2027", locationLabel: "Ubicación", cash: "$20 en efectivo", pageTitle: "TOP 2090 | Instrucciones" });
+      Object.assign(translations.pt, { eventDate: "11 de março de 2027", eventTime: "3PM", locationLabel: "Local", cash: "$20 em dinheiro", pageTitle: "TOP 2090 | Instruções" });
+      Object.assign(translations.en, { eventDate: "March 11, 2027", eventTime: "3PM", locationLabel: "Location", cash: "$20 cash", pageTitle: "TOP 2090 | Instructions" });
+      Object.assign(translations.es, { eventDate: "11 de marzo de 2027", eventTime: "2PM", locationLabel: "Ubicación", cash: "$20 en efectivo", pageTitle: "TOP 2090 | Instrucciones" });
       const buttons = [...document.querySelectorAll("[data-lang]")];
       const elements = [...document.querySelectorAll("[data-i18n]")];
       const storageKey = "top2090Lang";
